@@ -218,7 +218,9 @@ configs['meta'] = {
 }
 print(
     'batch size: ', configs['training']['batch_size'],
-    '| lr: ', configs['training']['lr'],
+    # Tree estimators keep their learning rate in model config; do not require
+    # a neural-network-only training.lr key merely to print run metadata.
+    '| lr: ', configs['training'].get('lr', configs['model'].get('learning_rate')),
     '| patience: ', patience,
     '| use_auc: ', configs['meta']['use_auc'],
     '| use_r2: ', configs['meta']['use_r2'],
