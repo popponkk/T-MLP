@@ -182,6 +182,12 @@ else:
         if dataset.is_multiclass or dataset.size(None) >= 1e5 \
             else 'configs/default/tmlp-shallow.yaml'
     configs = load_config_from_file(config_file)
+    # TMLP selects its depth from dataset size, but explicit CLI optimization
+    # overrides must still take effect for controlled baseline comparisons.
+    if cli_provided('--lr'):
+        configs['training']['lr'] = args.lr
+    if cli_provided('--wd'):
+        configs['training']['weight_decay'] = args.wd
 
 # early stop
 def get_patience(dataset):
